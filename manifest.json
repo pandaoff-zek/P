@@ -1,7 +1,7 @@
 {
   "name": "Pandaoff Para Birimi",
   "short_name": "Pandaoff",
-  "description": "160+ ülke para birimi için canlı ve özel kur destekli döviz çevirici.",
+  "description": "160+ ülke para birimi için canlı ve özel kur çevirici",
   "start_url": "/P/",
   "scope": "/P/",
   "display": "standalone",
