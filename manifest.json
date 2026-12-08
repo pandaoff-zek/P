@@ -1,0 +1,22 @@
+{
+  "name": "Pandaoff Para Birimi",
+  "short_name": "Pandaoff",
+  "description": "160+ ülke para birimi için canlı ve özel kur destekli döviz çevirici.",
+  "start_url": "/P/",
+  "scope": "/P/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "https://pandaoff-zek.github.io/P/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://pandaoff-zek.github.io/P/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

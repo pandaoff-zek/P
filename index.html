@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandaoff Para Birimi | 160+ Ülke ve Global Döviz Çevirici</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Pandaoff Para Birimi">
+    <link rel="icon" type="image/png" href="https://pandaoff-zek.github.io/P/icon-192.png">
+    <link rel="apple-touch-icon" href="https://pandaoff-zek.github.io/P/icon-192.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
+
+    <!-- Üst Gezinme Çubuğu (Header) -->
+    <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="https://pandaoff-zek.github.io/P/icon-192.png" alt="Pandaoff Para Birimi"
+                    class="w-10 h-10 rounded-xl object-cover shadow-lg shadow-indigo-500/30 border border-indigo-400/40 bg-indigo-600"
+                    onerror="this.style.display='none'; document.getElementById('headerFallbackIcon').classList.remove('hidden');">
+                <div id="headerFallbackIcon" class="hidden w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
+                    <i class="fa-solid fa-coins text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg sm:text-xl tracking-tight leading-none">Pandaoff Para Birimi</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">160+ Ülke ve Global Döviz Çevirici</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Kur Durumu Göstergesi -->
+                <div id="rateStatusBadge" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="rateStatusText">Canlı Kurlar Aktif</span>
+                </div>
+
+                <!-- Canlı Kur Yenileme Butonu -->
+                <button id="refreshRatesBtn" title="Kurları Güncelle" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-all active:scale-95">
+                    <i id="refreshIcon" class="fa-solid fa-rotate text-sm"></i>
+                </button>
+
+                <!-- Tema Değiştirici (Açık / Koyu Mod) -->
+                <button id="themeToggleBtn" title="Temayı Değiştir" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-all active:scale-95">
+                    <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ana İçerik Alanı -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+
+        <!-- Uyarı / Bildirim Alanı -->
+        <div id="toastMessage" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 transition-all duration-300">
+            <i id="toastIcon" class="fa-solid fa-circle-info text-indigo-400"></i>
+            <span id="toastText" class="text-sm font-medium">Bildirim</span>
+        </div>
+
+        <!-- Ana Dönüştürücü Kartı -->
+        <section class="bg-white dark:bg-slate-900 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-200/80 dark:border-slate-800 p-5 sm:p-8">
+            
+            <!-- Üst Kontroller: Mod Seçimi (Canlı Kur / Özel Kur) ve Hızlı Seçim -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100 dark:border-slate-800">
+                <!-- Kur Modu Seçici -->
+                <div class="inline-flex p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/80 self-start">
+                    <button id="modeLiveBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm">
+                        <i class="fa-solid fa-globe mr-1.5"></i>Canlı / Referans Kur
+                    </button>
+                    <button id="modeCustomBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                        <i class="fa-solid fa-sliders mr-1.5"></i>Özel Kur Gir
+                    </button>
+                </div>
+
+                <!-- Popüler Para Birimleri Hızlı Erişim -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-medium text-slate-400 mr-1">Hızlı Seçim:</span>
+                    <button data-quick="TRY" class="quick-curr-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 dark:bg-slate-800 dark:hover:bg-indigo-950 dark:hover:text-indigo-400 transition-colors">🇹🇷 TRY</button>
+                    <button data-quick="TMT" class="quick-curr-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 dark:bg-slate-800 dark:hover:bg-indigo-950 dark:hover:text-indigo-400 transition-colors">🇹🇲 TMT</button>
+                    <button data-quick="KZT" class="quick-curr-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 dark:bg-slate-800 dark:hover:bg-indigo-950 dark:hover:text-indigo-400 transition-colors">🇰🇿 KZT</button>
+                    <button data-quick="USD" class="quick-curr-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 dark:bg-slate-800 dark:hover:bg-indigo-950 dark:hover:text-indigo-400 transition-colors">🇺🇸 USD</button>
+                    <button data-quick="EUR" class="quick-curr-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 dark:bg-slate-800 dark:hover:bg-indigo-950 dark:hover:text-indigo-400 transition-colors">🇪🇺 EUR</button>
+                </div>
+            </div>
+
+            <!-- Özel Kur Giriş Paneli -->
+            <div id="customRatePanel" class="hidden mb-6 p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold text-amber-900 dark:text-amber-200">Manuel Döviz Kuru Belirle</h3>
+                        <p class="text-xs text-amber-700 dark:text-amber-400">Kendi belirlediğiniz piyasa veya banka kuruna göre anlık hesaplama yapın.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-amber-300 dark:border-amber-700">
+                    <span id="customFromLabel" class="text-sm font-bold text-slate-700 dark:text-slate-300">1 TRY =</span>
+                    <input type="number" id="customRateInput" step="any" min="0" placeholder="0.0000" class="w-28 sm:w-32 bg-transparent font-bold text-indigo-600 dark:text-indigo-400 focus:outline-none text-right">
+                    <span id="customToLabel" class="text-sm font-bold text-slate-700 dark:text-slate-300">TMT</span>
+                </div>
+            </div>
+
+            <!-- Giriş ve Para Birimi Seçim Izgarası -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+                
+                <!-- Tutar Girişi -->
+                <div class="lg:col-span-4 space-y-2">
+                    <label for="amountInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        Dönüştürülecek Tutar
+                    </label>
+                    <div class="relative flex items-center">
+                        <span id="amountSymbol" class="absolute left-4 text-lg font-bold text-slate-400 select-none">₺</span>
+                        <input type="number" id="amountInput" value="100" min="0" step="any" placeholder="Tutar girin..."
+                            class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xl font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                        <button id="clearAmountBtn" title="Temizle" class="absolute right-3 p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kaynak Para Birimi -->
+                <div class="lg:col-span-3 space-y-2 relative" id="fromDropdownContainer">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        Kaynak Para Birimi
+                    </label>
+                    <button type="button" id="fromDropdownBtn" class="w-full flex items-center justify-between gap-2 px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 text-left transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <div class="flex items-center gap-3 truncate">
+                            <span id="fromFlag" class="text-2xl leading-none">🇹🇷</span>
+                            <div class="truncate">
+                                <div id="fromCode" class="font-bold text-sm sm:text-base leading-tight">TRY</div>
+                                <div id="fromName" class="text-xs text-slate-500 dark:text-slate-400 truncate">Türk Lirası</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
+                    </button>
+
+                    <!-- Kaynak Açılır Liste -->
+                    <div id="fromDropdownMenu" class="hidden absolute left-0 right-0 mt-2 z-40 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden min-w-[280px]">
+                        <div class="p-2.5 border-b border-slate-100 dark:border-slate-700">
+                            <div class="relative">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                <input type="text" id="fromSearchInput" placeholder="Ülke, kod veya para birimi ara..." class="w-full pl-8 pr-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+                        <ul id="fromCurrencyList" class="max-h-64 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-700/50">
+                            <!-- JS ile doldurulacak -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Para Birimlerini Yer Değiştir (Swap) Butonu -->
+                <div class="lg:col-span-2 flex justify-center py-1 lg:py-0">
+                    <button type="button" id="swapBtn" title="Para Birimlerini Yer Değiştir" class="w-12 h-12 rounded-2xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/80 dark:hover:bg-indigo-900 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 shadow-sm">
+                        <i id="swapIcon" class="fa-solid fa-right-left text-base transition-transform duration-300 rotate-90 lg:rotate-0"></i>
+                    </button>
+                </div>
+
+                <!-- Hedef Para Birimi -->
+                <div class="lg:col-span-3 space-y-2 relative" id="toDropdownContainer">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        Hedef Para Birimi
+                    </label>
+                    <button type="button" id="toDropdownBtn" class="w-full flex items-center justify-between gap-2 px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 text-left transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <div class="flex items-center gap-3 truncate">
+                            <span id="toFlag" class="text-2xl leading-none">🇹🇲</span>
+                            <div class="truncate">
+                                <div id="toCode" class="font-bold text-sm sm:text-base leading-tight">TMT</div>
+                                <div id="toName" class="text-xs text-slate-500 dark:text-slate-400 truncate">Türkmenistan Manatı</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
+                    </button>
+
+                    <!-- Hedef Açılır Liste -->
+                    <div id="toDropdownMenu" class="hidden absolute left-0 right-0 mt-2 z-40 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden min-w-[280px]">
+                        <div class="p-2.5 border-b border-slate-100 dark:border-slate-700">
+                            <div class="relative">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                <input type="text" id="toSearchInput" placeholder="Ülke, kod veya para birimi ara..." class="w-full pl-8 pr-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+                        <ul id="toCurrencyList" class="max-h-64 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-700/50">
+                            <!-- JS ile doldurulacak -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anlık Dönüşüm Sonuç Alanı -->
+            <div class="mt-8 p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-indigo-50 via-slate-50 to-violet-50 dark:from-slate-800/80 dark:via-slate-800/50 dark:to-indigo-950/40 border border-indigo-100 dark:border-slate-700/80">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="space-y-1.5">
+                        <div id="resultSubtitle" class="text-sm sm:text-base font-medium text-slate-600 dark:text-slate-300">
+                            100 Türk Lirası =
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-2.5">
+                            <span id="resultMainValue" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-indigo-600 dark:text-indigo-400 break-all">
+                                10,14
+                            </span>
+                            <span id="resultTargetCurrency" class="text-lg sm:text-xl font-bold text-slate-700 dark:text-slate-200">
+                                Türkmenistan Manatı (TMT)
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Kopyala Butonu ve Çift Yönlü Birim Kur Bilgisi -->
+                    <div class="flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-end justify-between gap-3 shrink-0">
+                        <button id="copyResultBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 text-slate-700 dark:text-slate-200 text-xs font-semibold border border-slate-200 dark:border-slate-700 shadow-sm transition-all active:scale-95">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Sonucu Kopyala</span>
+                        </button>
+
+                        <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 space-y-1 md:text-right font-medium">
+                            <div id="forwardUnitRate">1 TRY = 0,1014 TMT</div>
+                            <div id="reverseUnitRate">1 TMT = 9,8571 TRY</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Son Güncelleme Zamanı -->
+                <div class="mt-4 pt-3 border-t border-indigo-100/80 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                    <span id="lastUpdatedInfo"><i class="fa-regular fa-clock mr-1"></i>Kurlar yükleniyor...</span>
+                    <span class="text-slate-400">Bilgilendirme amaçlıdır • Tüm 162 ISO 4217 Para Birimi</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Çoklu Para Birimi Karşılaştırma Tablosu -->
+        <section class="bg-white dark:bg-slate-900 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-200/80 dark:border-slate-800 p-5 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-table-list text-indigo-500"></i>
+                        <span>Çoklu Para Birimi Karşılaştırması</span>
+                    </h2>
+                    <p id="comparisonSubtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                        100 TRY tutarının diğer dünya ve bölge para birimlerindeki güncel karşılıkları
+                    </p>
+                </div>
+
+                <!-- Kategori Filtresi -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">
+                        <button data-filter="popular" class="table-filter-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm">Popüler & Bölgesel</button>
+                        <button data-filter="turkic" class="table-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Türk Devletleri</button>
+                        <button data-filter="all" class="table-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Tümü (160+)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tablo Arama Çubuğu -->
+            <div class="mb-4 relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input type="text" id="tableSearchInput" placeholder="Tabloda ülke, para birimi adı veya kodu ile ara (örnek: Manat, Tenge, Dolar, Yen, Riyal, AZN, UZS)..." 
+                    class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+
+            <!-- Duyarlı Tablo Konteyneri -->
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">
+                            <th class="py-3.5 px-4 font-semibold">Para Birimi</th>
+                            <th class="py-3.5 px-4 font-semibold hidden sm:table-cell">Kod & Sembol</th>
+                            <th class="py-3.5 px-4 font-semibold text-right">Birim Kur</th>
+                            <th class="py-3.5 px-4 font-semibold text-right">Dönüştürülen Tutar</th>
+                            <th class="py-3.5 px-4 font-semibold text-center">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparisonTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                        <!-- JS ile doldurulacak -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-6 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-earth-americas text-indigo-500"></i>
+                <span>Pandaoff Para Birimi — Tüm ISO 4217 Global Para Birimleri Desteklenir.</span>
+            </div>
+            <div>
+                <span>TRY • TMT • KZT • AZN • UZS • KGS • USD • EUR • GBP • JPY</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Uygulama Mantığı ve Veri Tabanı -->
+    <script>
+        /**
+         * Kapsamlı Dünya Para Birimleri Veri Tabanı (ISO 4217)
+         * Her kayıt: code, name (Türkçe), flag, symbol, rateToUSD, tags
+         */
+        const CURRENCIES = [
+            // Öncelikli Bölgesel ve Global Para Birimleri
+            { code: 'TRY', name: 'Türk Lirası', flag: '🇹🇷', symbol: '₺', rateToUSD: 34.50, tags: ['popular', 'turkic'] },
+            { code: 'TMT', name: 'Türkmenistan Manatı', flag: '🇹🇲', symbol: 'm', rateToUSD: 3.50, tags: ['popular', 'turkic'] },
+            { code: 'KZT', name: 'Kazakistan Tengesi', flag: '🇰🇿', symbol: '₸', rateToUSD: 495.00, tags: ['popular', 'turkic'] },
+            { code: 'USD', name: 'Amerikan Doları', flag: '🇺🇸', symbol: '$', rateToUSD: 1.00, tags: ['popular'] },
+            { code: 'EUR', name: 'Euro (Avrupa Birliği)', flag: '🇪🇺', symbol: '€', rateToUSD: 0.92, tags: ['popular'] },
+            { code: 'GBP', name: 'İngiliz Sterlini', flag: '🇬🇧', symbol: '£', rateToUSD: 0.78, tags: ['popular'] },
+            { code: 'AZN', name: 'Azerbaycan Manatı', flag: '🇦🇿', symbol: '₼', rateToUSD: 1.70, tags: ['popular', 'turkic'] },
+            { code: 'UZS', name: 'Özbekistan Somu', flag: '🇺🇿', symbol: 'soʻm', rateToUSD: 12800.00, tags: ['popular', 'turkic'] },
+            { code: 'KGS', name: 'Kırgızistan Somu', flag: '🇰🇬', symbol: 'с', rateToUSD: 86.50, tags: ['popular', 'turkic'] },
+            { code: 'RUB', name: 'Rus Rublesi', flag: '🇷🇺', symbol: '₽', rateToUSD: 98.00, tags: ['popular'] },
+            { code: 'CHF', name: 'İsviçre Frangı', flag: '🇨🇭', symbol: 'CHF', rateToUSD: 0.88, tags: ['popular'] },
+            { code: 'JPY', name: 'Japon Yeni', flag: '🇯🇵', symbol: '¥', rateToUSD: 153.00, tags: ['popular'] },
+            { code: 'CNY', name: 'Çin Yuanı', flag: '🇨🇳', symbol: '¥', rateToUSD: 7.24, tags: ['popular'] },
+            { code: 'AED', name: 'BAE Dirhemi', flag: '🇦🇪', symbol: 'د.إ', rateToUSD: 3.6725, tags: ['popular'] },
+            { code: 'SAR', name: 'Suudi Arabistan Riyali', flag: '🇸🇦', symbol: '﷼', rateToUSD: 3.75, tags: ['popular'] },
+            { code: 'CAD', name: 'Kanada Doları', flag: '🇨🇦', symbol: 'C$', rateToUSD: 1.39, tags: ['popular'] },
+            { code: 'AUD', name: 'Avustralya Doları', flag: '🇦🇺', symbol: 'A$', rateToUSD: 1.53, tags: ['popular'] },
+
+            // Dünyadaki Diğer Tüm Para Birimleri
+            { code: 'AFN', name: 'Afganistan Afganisi', flag: '🇦🇫', symbol: '؋', rateToUSD: 68.50, tags: [] },
+            { code: 'ALL', name: 'Arnavutluk Leki', flag: '🇦🇱', symbol: 'L', rateToUSD: 91.20, tags: [] },
+            { code: 'AMD', name: 'Ermenistan Dramı', flag: '🇦🇲', symbol: '֏', rateToUSD: 387.00, tags: [] },
+            { code: 'ANG', name: 'Hollanda Antilleri Guldeni', flag: '🇨🇼', symbol: 'ƒ', rateToUSD: 1.79, tags: [] },
+            { code: 'AOA', name: 'Angola Kvanzası', flag: '🇦🇴', symbol: 'Kz', rateToUSD: 912.00, tags: [] },
+            { code: 'ARS', name: 'Arjantin Pesosu', flag: '🇦🇷', symbol: '$', rateToUSD: 995.00, tags: [] },
+            { code: 'AWG', name: 'Aruba Florini', flag: '🇦🇼', symbol: 'ƒ', rateToUSD: 1.79, tags: [] },
+            { code: 'BAM', name: 'Bosna-Hersek Değiştirilebilir Markı', flag: '🇧🇦', symbol: 'KM', rateToUSD: 1.80, tags: [] },
+            { code: 'BBD', name: 'Barbados Doları', flag: '🇧🇧', symbol: '$', rateToUSD: 2.00, tags: [] },
+            { code: 'BDT', name: 'Bangladeş Takası', flag: '🇧🇩', symbol: '৳', rateToUSD: 119.50, tags: [] },
+            { code: 'BGN', name: 'Bulgar Levası', flag: '🇧🇬', symbol: 'лв', rateToUSD: 1.80, tags: [] },
+            { code: 'BHD', name: 'Bahreyn Dinarı', flag: '🇧🇭', symbol: '.د.ب', rateToUSD: 0.376, tags: [] },
+            { code: 'BIF', name: 'Burundi Frangı', flag: '🇧🇮', symbol: 'FBu', rateToUSD: 2900.00, tags: [] },
+            { code: 'BMD', name: 'Bermuda Doları', flag: '🇧🇲', symbol: '$', rateToUSD: 1.00, tags: [] },
+            { code: 'BND', name: 'Brunei Doları', flag: '🇧🇳', symbol: '$', rateToUSD: 1.34, tags: [] },
+            { code: 'BOB', name: 'Bolivya Bolivyanosu', flag: '🇧🇴', symbol: 'Bs.', rateToUSD: 6.91, tags: [] },
+            { code: 'BRL', name: 'Brezilya Reali', flag: '🇧🇷', symbol: 'R$', rateToUSD: 5.78, tags: ['popular'] },
+            { code: 'BSD', name: 'Bahama Doları', flag: '🇧🇸', symbol: '$', rateToUSD: 1.00, tags: [] },
+            { code: 'BTN', name: 'Bhutan Ngultrumu', flag: '🇧🇹', symbol: 'Nu.', rateToUSD: 84.40, tags: [] },
+            { code: 'BWP', name: 'Botsvana Pulası', flag: '🇧🇼', symbol: 'P', rateToUSD: 13.50, tags: [] },
+            { code: 'BYN', name: 'Belarus Rublesi', flag: '🇧🇾', symbol: 'Br', rateToUSD: 3.27, tags: [] },
+            { code: 'BZD', name: 'Belize Doları', flag: '🇧🇿', symbol: 'BZ$', rateToUSD: 2.00, tags: [] },
+            { code: 'CDF', name: 'Kongo Frangı', flag: '🇨🇩', symbol: 'FC', rateToUSD: 2850.00, tags: [] },
+            { code: 'CLP', name: 'Şili Pesosu', flag: '🇨🇱', symbol: '$', rateToUSD: 970.00, tags: [] },
+            { code: 'COP', name: 'Kolombiya Pesosu', flag: '🇨🇴', symbol: '$', rateToUSD: 4410.00, tags: [] },
+            { code: 'CRC', name: 'Kosta Rika Kolonu', flag: '🇨🇷', symbol: '₡', rateToUSD: 512.00, tags: [] },
+            { code: 'CUP', name: 'Küba Pesosu', flag: '🇨🇺', symbol: '₱', rateToUSD: 24.00, tags: [] },
+            { code: 'CVE', name: 'Yeşil Burun Adaları Esküdosu', flag: '🇨🇻', symbol: '$', rateToUSD: 101.50, tags: [] },
+            { code: 'CZK', name: 'Çek Korunası', flag: '🇨🇿', symbol: 'Kč', rateToUSD: 23.40, tags: [] },
+            { code: 'DJF', name: 'Cibuti Frangı', flag: '🇩🇯', symbol: 'Fdj', rateToUSD: 177.72, tags: [] },
+            { code: 'DKK', name: 'Danimarka Kronu', flag: '🇩🇰', symbol: 'kr', rateToUSD: 6.88, tags: [] },
+            { code: 'DOP', name: 'Dominik Pesosu', flag: '🇩🇴', symbol: 'RD$', rateToUSD: 60.20, tags: [] },
+            { code: 'DZD', name: 'Cezayir Dinarı', flag: '🇩🇿', symbol: 'دج', rateToUSD: 133.50, tags: [] },
+            { code: 'EGP', name: 'Mısır Lirası', flag: '🇪🇬', symbol: '£', rateToUSD: 49.20, tags: [] },
+            { code: 'ERN', name: 'Eritre Nakfası', flag: '🇪🇷', symbol: 'Nfk', rateToUSD: 15.00, tags: [] },
+            { code: 'ETB', name: 'Etiyopya Birri', flag: '🇪🇹', symbol: 'Br', rateToUSD: 122.00, tags: [] },
+            { code: 'FJD', name: 'Fiji Doları', flag: '🇫🇯', symbol: '$', rateToUSD: 2.26, tags: [] },
+            { code: 'FKP', name: 'Falkland Adaları Lirası', flag: '🇫🇰', symbol: '£', rateToUSD: 0.78, tags: [] },
+            { code: 'FOK', name: 'Faroe Adaları Kronu', flag: '🇫🇴', symbol: 'kr', rateToUSD: 6.88, tags: [] },
+            { code: 'GEL', name: 'Gürcistan Larisi', flag: '🇬🇪', symbol: '₾', rateToUSD: 2.73, tags: ['popular'] },
+            { code: 'GGP', name: 'Guernsey Lirası', flag: '🇬🇬', symbol: '£', rateToUSD: 0.78, tags: [] },
+            { code: 'GHS', name: 'Gana Sedisi', flag: '🇬🇭', symbol: '₵', rateToUSD: 16.20, tags: [] },
+            { code: 'GIP', name: 'Cebelitarık Lirası', flag: '🇬🇮', symbol: '£', rateToUSD: 0.78, tags: [] },
+            { code: 'GMD', name: 'Gambiya Dalasisi', flag: '🇬🇲', symbol: 'D', rateToUSD: 71.00, tags: [] },
+            { code: 'GNF', name: 'Gine Frangı', flag: '🇬🇳', symbol: 'FG', rateToUSD: 8600.00, tags: [] },
+            { code: 'GTQ', name: 'Guatemala Quetzalı', flag: '🇬🇹', symbol: 'Q', rateToUSD: 7.72, tags: [] },
+            { code: 'GYD', name: 'Guyana Doları', flag: '🇬🇾', symbol: '$', rateToUSD: 209.00, tags: [] },
+            { code: 'HKD', name: 'Hong Kong Doları', flag: '🇭🇰', symbol: 'HK$', rateToUSD: 7.78, tags: [] },
+            { code: 'HNL', name: 'Honduras Lempirası', flag: '🇭🇳', symbol: 'L', rateToUSD: 25.10, tags: [] },
+            { code: 'HTG', name: 'Haiti Gurdu', flag: '🇭🇹', symbol: 'G', rateToUSD: 131.50, tags: [] },
+            { code: 'HUF', name: 'Macar Forinti', flag: '🇭🇺', symbol: 'Ft', rateToUSD: 378.00, tags: ['turkic'] },
+            { code: 'IDR', name: 'Endonezya Rupiahı', flag: '🇮🇩', symbol: 'Rp', rateToUSD: 15850.00, tags: [] },
+            { code: 'ILS', name: 'İsrail Yeni Şekeli', flag: '🇮🇱', symbol: '₪', rateToUSD: 3.74, tags: [] },
+            { code: 'IMP', name: 'Man Adası Lirası', flag: '🇮🇲', symbol: '£', rateToUSD: 0.78, tags: [] },
+            { code: 'INR', name: 'Hindistan Rupisi', flag: '🇮🇳', symbol: '₹', rateToUSD: 84.40, tags: ['popular'] },
+            { code: 'IQD', name: 'Irak Dinarı', flag: '🇮🇶', symbol: 'ع.د', rateToUSD: 1310.00, tags: [] },
+            { code: 'IRR', name: 'İran Riyali', flag: '🇮🇷', symbol: '﷼', rateToUSD: 42000.00, tags: [] },
+            { code: 'ISK', name: 'İzlanda Kronası', flag: '🇮🇸', symbol: 'kr', rateToUSD: 138.00, tags: [] },
+            { code: 'JEP', name: 'Jersey Lirası', flag: '🇯🇪', symbol: '£', rateToUSD: 0.78, tags: [] },
+            { code: 'JMD', name: 'Jamaika Doları', flag: '🇯🇲', symbol: 'J$', rateToUSD: 158.00, tags: [] },
+            { code: 'JOD', name: 'Ürdün Dinarı', flag: '🇯🇴', symbol: 'JD', rateToUSD: 0.709, tags: [] },
+            { code: 'KES', name: 'Kenya Şilini', flag: '🇰🇪', symbol: 'KSh', rateToUSD: 129.00, tags: [] },
+            { code: 'KHR', name: 'Kamboçya Rieli', flag: '🇰🇭', symbol: '៛', rateToUSD: 4060.00, tags: [] },
+            { code: 'KID', name: 'Kiribati Doları', flag: '🇰🇮', symbol: '$', rateToUSD: 1.53, tags: [] },
+            { code: 'KMF', name: 'Komor Frangı', flag: '🇰🇲', symbol: 'CF', rateToUSD: 453.00, tags: [] },
+            { code: 'KRW', name: 'Güney Kore Wonu', flag: '🇰🇷', symbol: '₩', rateToUSD: 1395.00, tags: ['popular'] },
+            { code: 'KWD', name: 'Kuveyt Dinarı', flag: '🇰🇼', symbol: 'KD', rateToUSD: 0.307, tags: ['popular'] },
+            { code: 'KYD', name: 'Cayman Adaları Doları', flag: '🇰🇾', symbol: '$', rateToUSD: 0.833, tags: [] },
+            { code: 'LAK', name: 'Laos Kipi', flag: '🇱🇦', symbol: '₭', rateToUSD: 21900.00, tags: [] },
+            { code: 'LBP', name: 'Lübnan Lirası', flag: '🇱🇧', symbol: '£', rateToUSD: 89500.00, tags: [] },
+            { code: 'LKR', name: 'Sri Lanka Rupisi', flag: '🇱🇰', symbol: '₨', rateToUSD: 292.00, tags: [] },
+            { code: 'LRD', name: 'Liberya Doları', flag: '🇱🇷', symbol: '$', rateToUSD: 192.00, tags: [] },
+            { code: 'LSL', name: 'Lesotho Lotisi', flag: '🇱🇸', symbol: 'L', rateToUSD: 18.05, tags: [] },
+            { code: 'LYD', name: 'Libya Dinarı', flag: '🇱🇾', symbol: 'LD', rateToUSD: 4.85, tags: [] },
+            { code: 'MAD', name: 'Fas Dirhemi', flag: '🇲🇦', symbol: 'MAD', rateToUSD: 9.95, tags: [] },
+            { code: 'MDL', name: 'Moldova Leyi', flag: '🇲🇩', symbol: 'L', rateToUSD: 18.00, tags: [] },
+            { code: 'MGA', name: 'Madagaskar Ariarisi', flag: '🇲🇬', symbol: 'Ar', rateToUSD: 4650.00, tags: [] },
+            { code: 'MKD', name: 'Kuzey Makedonya Dinarı', flag: '🇲🇰', symbol: 'ден', rateToUSD: 56.70, tags: [] },
+            { code: 'MMK', name: 'Myanmar Kyatı', flag: '🇲🇲', symbol: 'K', rateToUSD: 2100.00, tags: [] },
+            { code: 'MNT', name: 'Moğolistan Tugriki', flag: '🇲🇳', symbol: '₮', rateToUSD: 3410.00, tags: [] },
+            { code: 'MOP', name: 'Makao Patakası', flag: '🇲🇴', symbol: 'MOP$', rateToUSD: 8.01, tags: [] },
+            { code: 'MRU', name: 'Moritanya Ugiyası', flag: '🇲🇷', symbol: 'UM', rateToUSD: 39.70, tags: [] },
+            { code: 'MUR', name: 'Mauritius Rupisi', flag: '🇲🇺', symbol: '₨', rateToUSD: 46.50, tags: [] },
+            { code: 'MVR', name: 'Maldivler Rufiyaası', flag: '🇲🇻', symbol: 'Rf', rateToUSD: 15.40, tags: [] },
+            { code: 'MWK', name: 'Malavi Kvaçası', flag: '🇲🇼', symbol: 'MK', rateToUSD: 1735.00, tags: [] },
+            { code: 'MXN', name: 'Meksika Pesosu', flag: '🇲🇽', symbol: '$', rateToUSD: 20.35, tags: [] },
+            { code: 'MYR', name: 'Malezya Ringgiti', flag: '🇲🇾', symbol: 'RM', rateToUSD: 4.46, tags: [] },
+            { code: 'MZN', name: 'Mozambik Metikali', flag: '🇲🇿', symbol: 'MT', rateToUSD: 63.90, tags: [] },
+            { code: 'NAD', name: 'Namibya Doları', flag: '🇳🇦', symbol: '$', rateToUSD: 18.05, tags: [] },
+            { code: 'NGN', name: 'Nijerya Nairası', flag: '🇳🇬', symbol: '₦', rateToUSD: 1660.00, tags: [] },
+            { code: 'NIO', name: 'Nikaragua Kordobası', flag: '🇳🇮', symbol: 'C$', rateToUSD: 36.80, tags: [] },
+            { code: 'NOK', name: 'Norveç Kronu', flag: '🇳🇴', symbol: 'kr', rateToUSD: 11.05, tags: [] },
+            { code: 'NPR', name: 'Nepal Rupisi', flag: '🇳🇵', symbol: '₨', rateToUSD: 135.00, tags: [] },
+            { code: 'NZD', name: 'Yeni Zelanda Doları', flag: '🇳🇿', symbol: 'NZ$', rateToUSD: 1.69, tags: [] },
+            { code: 'OMR', name: 'Umman Riyali', flag: '🇴🇲', symbol: '﷼', rateToUSD: 0.385, tags: [] },
+            { code: 'PAB', name: 'Panama Balboası', flag: '🇵🇦', symbol: 'B/.', rateToUSD: 1.00, tags: [] },
+            { code: 'PEN', name: 'Peru Solü', flag: '🇵🇪', symbol: 'S/.', rateToUSD: 3.79, tags: [] },
+            { code: 'PGK', name: 'Papua Yeni Gine Kinası', flag: '🇵🇬', symbol: 'K', rateToUSD: 4.01, tags: [] },
+            { code: 'PHP', name: 'Filipinler Pesosu', flag: '🇵🇭', symbol: '₱', rateToUSD: 58.70, tags: [] },
+            { code: 'PKR', name: 'Pakistan Rupisi', flag: '🇵🇰', symbol: '₨', rateToUSD: 277.80, tags: [] },
+            { code: 'PLN', name: 'Polonya Zlotisi', flag: '🇵🇱', symbol: 'zł', rateToUSD: 4.06, tags: [] },
+            { code: 'PYG', name: 'Paraguay Guaranisi', flag: '🇵🇾', symbol: '₲', rateToUSD: 7810.00, tags: [] },
+            { code: 'QAR', name: 'Katar Riyali', flag: '🇶🇦', symbol: '﷼', rateToUSD: 3.64, tags: ['popular'] },
+            { code: 'RON', name: 'Romanya Leyi', flag: '🇷🇴', symbol: 'lei', rateToUSD: 4.58, tags: [] },
+            { code: 'RSD', name: 'Sırbistan Dinarı', flag: '🇷🇸', symbol: 'Дин.', rateToUSD: 107.80, tags: [] },
+            { code: 'RWF', name: 'Ruanda Frangı', flag: '🇷🇼', symbol: 'R₣', rateToUSD: 1365.00, tags: [] },
+            { code: 'SBD', name: 'Solomon Adaları Doları', flag: '🇸🇧', symbol: '$', rateToUSD: 8.45, tags: [] },
+            { code: 'SCR', name: 'Seyşeller Rupisi', flag: '🇸🇨', symbol: '₨', rateToUSD: 13.80, tags: [] },
+            { code: 'SDG', name: 'Sudan Lirası', flag: '🇸🇩', symbol: 'ج.س.', rateToUSD: 601.00, tags: [] },
+            { code: 'SEK', name: 'İsveç Kronu', flag: '🇸🇪', symbol: 'kr', rateToUSD: 10.90, tags: [] },
+            { code: 'SGD', name: 'Singapur Doları', flag: '🇸🇬', symbol: 'S$', rateToUSD: 1.34, tags: [] },
+            { code: 'SHP', name: 'Saint Helena Lirası', flag: '🇸🇭', symbol: '£', rateToUSD: 0.78, tags: [] },
+            { code: 'SLE', name: 'Sierra Leone Leonesi', flag: '🇸🇱', symbol: 'Le', rateToUSD: 22.60, tags: [] },
+            { code: 'SOS', name: 'Somali Şilini', flag: '🇸🇴', symbol: 'S', rateToUSD: 571.00, tags: [] },
+            { code: 'SRD', name: 'Surinam Doları', flag: '🇸🇷', symbol: '$', rateToUSD: 35.40, tags: [] },
+            { code: 'SSP', name: 'Güney Sudan Lirası', flag: '🇸🇸', symbol: '£', rateToUSD: 3450.00, tags: [] },
+            { code: 'STN', name: 'São Tomé ve Príncipe Dobrası', flag: '🇸🇹', symbol: 'Db', rateToUSD: 22.60, tags: [] },
+            { code: 'SYP', name: 'Suriye Lirası', flag: '🇸🇾', symbol: '£', rateToUSD: 13000.00, tags: [] },
+            { code: 'SZL', name: 'Esvatini Lilangenisi', flag: '🇸🇿', symbol: 'E', rateToUSD: 18.05, tags: [] },
+            { code: 'THB', name: 'Tayland Bahtı', flag: '🇹🇭', symbol: '฿', rateToUSD: 34.70, tags: [] },
+            { code: 'TJS', name: 'Tacikistan Somonisi', flag: '🇹🇯', symbol: 'SM', rateToUSD: 10.65, tags: ['popular'] },
+            { code: 'TND', name: 'Tunus Dinarı', flag: '🇹🇳', symbol: 'DT', rateToUSD: 3.12, tags: [] },
+            { code: 'TOP', name: 'Tonga Paʻangası', flag: '🇹🇴', symbol: 'T$', rateToUSD: 2.36, tags: [] },
+            { code: 'TTD', name: 'Trinidad ve Tobago Doları', flag: '🇹🇹', symbol: 'TT$', rateToUSD: 6.78, tags: [] },
+            { code: 'TVD', name: 'Tuvalu Doları', flag: '🇹🇻', symbol: '$', rateToUSD: 1.53, tags: [] },
+            { code: 'TWD', name: 'Yeni Tayvan Doları', flag: '🇹🇼', symbol: 'NT$', rateToUSD: 32.45, tags: [] },
+            { code: 'TZS', name: 'Tanzanya Şilini', flag: '🇹🇿', symbol: 'TSh', rateToUSD: 2660.00, tags: [] },
+            { code: 'UAH', name: 'Ukrayna Grivnası', flag: '🇺🇦', symbol: '₴', rateToUSD: 41.30, tags: [] },
+            { code: 'UGX', name: 'Uganda Şilini', flag: '🇺🇬', symbol: 'USh', rateToUSD: 3670.00, tags: [] },
+            { code: 'UYU', name: 'Uruguay Pesosu', flag: '🇺🇾', symbol: '$U', rateToUSD: 42.30, tags: [] },
+            { code: 'VES', name: 'Venezuela Bolivarı', flag: '🇻🇪', symbol: 'Bs.', rateToUSD: 45.20, tags: [] },
+            { code: 'VND', name: 'Vietnam Dongu', flag: '🇻🇳', symbol: '₫', rateToUSD: 25400.00, tags: [] },
+            { code: 'VUV', name: 'Vanuatu Vatusu', flag: '🇻🇺', symbol: 'VT', rateToUSD: 120.50, tags: [] },
+            { code: 'WST', name: 'Samoa Talası', flag: '🇼🇸', symbol: 'WS$', rateToUSD: 2.78, tags: [] },
+            { code: 'XAF', name: 'Orta Afrika CFA Frangı', flag: '🇨🇲', symbol: 'FCFA', rateToUSD: 604.00, tags: [] },
+            { code: 'XCD', name: 'Doğu Karayip Doları', flag: '🇦🇬', symbol: '$', rateToUSD: 2.70, tags: [] },
+            { code: 'XDR', name: 'Özel Çekme Hakları (IMF SDR)', flag: '🌐', symbol: 'SDR', rateToUSD: 0.755, tags: [] },
+            { code: 'XOF', name: 'Batı Afrika CFA Frangı', flag: '🇸🇳', symbol: 'CFA', rateToUSD: 604.00, tags: [] },
+            { code: 'XPF', name: 'CFP Frangı', flag: '🇵🇫', symbol: '₣', rateToUSD: 110.00, tags: [] },
+            { code: 'YER', name: 'Yemen Riyali', flag: '🇾🇪', symbol: '﷼', rateToUSD: 250.30, tags: [] },
+            { code: 'ZAR', name: 'Güney Afrika Randı', flag: '🇿🇦', symbol: 'R', rateToUSD: 18.05, tags: [] },
+            { code: 'ZMW', name: 'Zambiya Kvaçası', flag: '🇿🇲', symbol: 'ZK', rateToUSD: 27.10, tags: [] },
+            { code: 'ZWL', name: 'Zimbabve Doları', flag: '🇿🇼', symbol: 'Z$', rateToUSD: 25.50, tags: [] }
+        ];
+
+        // Uygulama Durumu (State)
+        const state = {
+            amount: 100,
+            fromCode: 'TRY',
+            toCode: 'TMT',
+            mode: 'live', // 'live' veya 'custom'
+            customRate: null,
+            liveRatesUSD: {}, // USD bazlı güncel kurlar
+            isLiveApiSuccess: false,
+            lastUpdated: null,
+            tableFilter: 'popular',
+            tableSearch: '',
+            lastResultText: ''
+        };
+
+        // Başlangıçta çevrimdışı referans kurları yükle
+        CURRENCIES.forEach(c => {
+            state.liveRatesUSD[c.code] = c.rateToUSD;
+        });
+
+        // DOM Elemanları
+        const els = {
+            amountInput: document.getElementById('amountInput'),
+            amountSymbol: document.getElementById('amountSymbol'),
+            clearAmountBtn: document.getElementById('clearAmountBtn'),
+            fromDropdownBtn: document.getElementById('fromDropdownBtn'),
+            fromDropdownMenu: document.getElementById('fromDropdownMenu'),
+            fromSearchInput: document.getElementById('fromSearchInput'),
+            fromCurrencyList: document.getElementById('fromCurrencyList'),
+            fromFlag: document.getElementById('fromFlag'),
+            fromCode: document.getElementById('fromCode'),
+            fromName: document.getElementById('fromName'),
+            toDropdownBtn: document.getElementById('toDropdownBtn'),
+            toDropdownMenu: document.getElementById('toDropdownMenu'),
+            toSearchInput: document.getElementById('toSearchInput'),
+            toCurrencyList: document.getElementById('toCurrencyList'),
+            toFlag: document.getElementById('toFlag'),
+            toCode: document.getElementById('toCode'),
+            toName: document.getElementById('toName'),
+            swapBtn: document.getElementById('swapBtn'),
+            swapIcon: document.getElementById('swapIcon'),
+            resultSubtitle: document.getElementById('resultSubtitle'),
+            resultMainValue: document.getElementById('resultMainValue'),
+            resultTargetCurrency: document.getElementById('resultTargetCurrency'),
+            forwardUnitRate: document.getElementById('forwardUnitRate'),
+            reverseUnitRate: document.getElementById('reverseUnitRate'),
+            copyResultBtn: document.getElementById('copyResultBtn'),
+            lastUpdatedInfo: document.getElementById('lastUpdatedInfo'),
+            comparisonSubtitle: document.getElementById('comparisonSubtitle'),
+            comparisonTableBody: document.getElementById('comparisonTableBody'),
+            tableSearchInput: document.getElementById('tableSearchInput'),
+            modeLiveBtn: document.getElementById('modeLiveBtn'),
+            modeCustomBtn: document.getElementById('modeCustomBtn'),
+            customRatePanel: document.getElementById('customRatePanel'),
+            customFromLabel: document.getElementById('customFromLabel'),
+            customToLabel: document.getElementById('customToLabel'),
+            customRateInput: document.getElementById('customRateInput'),
+            rateStatusBadge: document.getElementById('rateStatusBadge'),
+            rateStatusText: document.getElementById('rateStatusText'),
+            refreshRatesBtn: document.getElementById('refreshRatesBtn'),
+            refreshIcon: document.getElementById('refreshIcon'),
+            themeToggleBtn: document.getElementById('themeToggleBtn'),
+            themeIcon: document.getElementById('themeIcon'),
+            toastMessage: document.getElementById('toastMessage'),
+            toastText: document.getElementById('toastText'),
+            toastIcon: document.getElementById('toastIcon')
+        };
+
+        /**
+         * Yardımcı Fonksiyon: Para birimi nesnesini koduna göre bulur
+         */
+        function getCurrency(code) {
+            return CURRENCIES.find(c => c.code === code) || CURRENCIES[0];
+        }
+
+        /**
+         * Yardımcı Fonksiyon: Sayıyı okunaklı Türkçe finansal biçimde formatlar
+         */
+        function formatNumber(num, isUnitRate = false) {
+            if (isNaN(num) || !isFinite(num)) return '0,00';
+            if (num === 0) return '0';
+            
+            let minDecimals = 2;
+            let maxDecimals = isUnitRate ? 6 : 2;
+
+            if (!isUnitRate) {
+                if (Math.abs(num) < 0.01) {
+                    maxDecimals = 6;
+                } else if (Math.abs(num) < 1) {
+                    maxDecimals = 4;
+                }
+            } else {
+                if (Math.abs(num) >= 100) {
+                    maxDecimals = 2;
+                } else if (Math.abs(num) >= 1) {
+                    maxDecimals = 4;
+                }
+            }
+
+            return new Intl.NumberFormat('tr-TR', {
+                minimumFractionDigits: minDecimals,
+                maximumFractionDigits: maxDecimals
+            }).format(num);
+        }
+
+        /**
+         * Bildirim (Toast) Gösterici
+         */
+        let toastTimeout;
+        function showToast(message, type = 'info') {
+            els.toastText.textContent = message;
+            if (type === 'success') {
+                els.toastIcon.className = 'fa-solid fa-circle-check text-emerald-400';
+            } else if (type === 'warning') {
+                els.toastIcon.className = 'fa-solid fa-triangle-exclamation text-amber-400';
+            } else {
+                els.toastIcon.className = 'fa-solid fa-circle-info text-indigo-400';
+            }
+            els.toastMessage.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                els.toastMessage.classList.add('hidden');
+            }, 3500);
+        }
+
+        /**
+         * İki para birimi arasındaki aktif dönüşüm kurunu hesaplar (1 From = X To)
+         */
+        function getExchangeRate(fromCode, toCode) {
+            if (fromCode === toCode) return 1;
+            
+            // Özel kur modu aktifse ve ana çift hesaplanıyorsa
+            if (state.mode === 'custom' && fromCode === state.fromCode && toCode === state.toCode) {
+                const customVal = parseFloat(state.customRate);
+                if (!isNaN(customVal) && customVal > 0) {
+                    return customVal;
+                }
+            }
+
+            const fromUSD = state.liveRatesUSD[fromCode] || getCurrency(fromCode).rateToUSD;
+            const toUSD = state.liveRatesUSD[toCode] || getCurrency(toCode).rateToUSD;
+            return toUSD / fromUSD;
+        }
+
+        /**
+         * Canlı Kurları Ücretsiz API Üzerinden Çeker (open.er-api.com)
+         * Hata durumunda yerleşik 162 para birimi referans kurlarına düşer.
+         */
+        async function fetchLiveRates(manualTrigger = false) {
+            els.refreshIcon.classList.add('fa-spin');
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 6000);
+
+                const response = await fetch('https://open.er-api.com/v6/latest/USD', {
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+
+                if (!response.ok) throw new Error('API yanıt vermedi');
+                const data = await response.json();
+
+                if (data && data.result === 'success' && data.rates) {
+                    // API'den gelen güncel kurları haritaya aktar
+                    CURRENCIES.forEach(c => {
+                        if (data.rates[c.code]) {
+                            state.liveRatesUSD[c.code] = data.rates[c.code];
+                        }
+                    });
+                    state.isLiveApiSuccess = true;
+                    state.lastUpdated = new Date();
+                    
+                    els.rateStatusBadge.className = 'hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60';
+                    els.rateStatusText.textContent = 'Canlı Kurlar Güncel';
+                    
+                    if (manualTrigger) {
+                        showToast('Canlı döviz kurları başarıyla güncellendi.', 'success');
+                    }
+                } else {
+                    throw new Error('Geçersiz kur verisi');
+                }
+            } catch (error) {
+                state.isLiveApiSuccess = false;
+                if (!state.lastUpdated) state.lastUpdated = new Date();
+                
+                els.rateStatusBadge.className = 'hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60';
+                els.rateStatusText.textContent = 'Referans Kurlar Aktif';
+
+                if (manualTrigger) {
+                    showToast('Canlı sunucuya ulaşılamadı, yerleşik referans kurlar kullanılıyor.', 'warning');
+                }
+            } finally {
+                els.refreshIcon.classList.remove('fa-spin');
+                if (state.mode === 'custom') {
+                    syncCustomInputWithCurrentRate();
+                }
+                updateUI();
+            }
+        }
+
+        /**
+         * Özel kur giriş kutusunu mevcut piyasa kuruyla doldurur
+         */
+        function syncCustomInputWithCurrentRate() {
+            const fromUSD = state.liveRatesUSD[state.fromCode] || getCurrency(state.fromCode).rateToUSD;
+            const toUSD = state.liveRatesUSD[state.toCode] || getCurrency(state.toCode).rateToUSD;
+            const marketRate = toUSD / fromUSD;
+            state.customRate = Number(marketRate.toPrecision(6));
+            els.customRateInput.value = state.customRate;
+        }
+
+        /**
+         * Açılır Menü Listelerini Oluşturur (Kaynak ve Hedef)
+         */
+        function renderDropdownList(type, filterText = '') {
+            const listEl = type === 'from' ? els.fromCurrencyList : els.toCurrencyList;
+            const selectedCode = type === 'from' ? state.fromCode : state.toCode;
+            const q = filterText.trim().toLocaleLowerCase('tr-TR');
+
+            const filtered = CURRENCIES.filter(c => {
+                if (!q) return true;
+                return c.code.toLowerCase().includes(q) || 
+                       c.name.toLocaleLowerCase('tr-TR').includes(q) ||
+                       c.symbol.toLowerCase().includes(q);
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<li class="p-4 text-center text-xs text-slate-400">Aramanıza uygun para birimi bulunamadı.</li>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(c => {
+                const isSelected = c.code === selectedCode;
+                return `
+                    <li>
+                        <button type="button" data-select-type="${type}" data-code="${c.code}"
+                            class="w-full flex items-center justify-between px-3.5 py-2.5 text-left hover:bg-indigo-50 dark:hover:bg-slate-700/70 transition-colors ${isSelected ? 'bg-indigo-50/80 dark:bg-indigo-950/60' : ''}">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="text-xl shrink-0">${c.flag}</span>
+                                <div class="truncate">
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
+                                        <span>${c.code}</span>
+                                        <span class="text-xs font-normal text-slate-400">(${c.symbol})</span>
+                                    </div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400 truncate">${c.name}</div>
+                                </div>
+                            </div>
+                            ${isSelected ? '<i class="fa-solid fa-check text-indigo-600 dark:text-indigo-400 text-xs shrink-0 ml-2"></i>' : ''}
+                        </button>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Çoklu Para Birimi Karşılaştırma Tablosunu Günceller
+         */
+        function renderComparisonTable() {
+            const fromCurr = getCurrency(state.fromCode);
+            const amount = isNaN(state.amount) || state.amount < 0 ? 0 : state.amount;
+            const searchQ = state.tableSearch.trim().toLocaleLowerCase('tr-TR');
+
+            els.comparisonSubtitle.textContent = `${formatNumber(amount)} ${fromCurr.code} (${fromCurr.name}) tutarının diğer para birimlerindeki karşılıkları`;
+
+            let list = CURRENCIES.filter(c => c.code !== state.fromCode);
+
+            if (searchQ) {
+                list = list.filter(c => 
+                    c.code.toLowerCase().includes(searchQ) || 
+                    c.name.toLocaleLowerCase('tr-TR').includes(searchQ)
+                );
+            } else {
+                if (state.tableFilter === 'popular') {
+                    list = list.filter(c => c.tags.includes('popular'));
+                } else if (state.tableFilter === 'turkic') {
+                    list = list.filter(c => c.tags.includes('turkic'));
+                }
+            }
+
+            if (list.length === 0) {
+                els.comparisonTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-8 text-center text-slate-400 text-sm">
+                            Arama kriterlerinize uyan para birimi bulunamadı.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            els.comparisonTableBody.innerHTML = list.map(target => {
+                const rate = getExchangeRate(state.fromCode, target.code);
+                const converted = amount * rate;
+
+                return `
+                    <tr class="hover:bg-slate-50/90 dark:hover:bg-slate-800/40 transition-colors group">
+                        <td class="py-3.5 px-4">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl leading-none">${target.flag}</span>
+                                <div>
+                                    <div class="font-semibold text-slate-900 dark:text-white">${target.name}</div>
+                                    <div class="text-xs text-slate-400 sm:hidden">${target.code} • ${target.symbol}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-4 hidden sm:table-cell">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                                ${target.code} <span class="text-slate-400 font-normal">| ${target.symbol}</span>
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 text-right font-mono text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                            1 ${state.fromCode} = ${formatNumber(rate, true)} ${target.code}
+                        </td>
+                        <td class="py-3.5 px-4 text-right">
+                            <span class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
+                                ${formatNumber(converted)}
+                            </span>
+                            <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 ml-1">${target.code}</span>
+                        </td>
+                        <td class="py-3.5 px-4 text-center">
+                            <button type="button" data-set-target="${target.code}" title="${target.code} birimini hedef olarak seç"
+                                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white dark:bg-indigo-950/60 dark:hover:bg-indigo-600 dark:text-indigo-400 dark:hover:text-white transition-colors">
+                                Seç
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Tüm Arayüzü Günceller
+         */
+        function updateUI() {
+            const fromCurr = getCurrency(state.fromCode);
+            const toCurr = getCurrency(state.toCode);
+            const amount = parseFloat(els.amountInput.value);
+            state.amount = isNaN(amount) || amount < 0 ? 0 : amount;
+
+            // Sembol ve Seçili Para Birimi Kartları
+            els.amountSymbol.textContent = fromCurr.symbol;
+            els.fromFlag.textContent = fromCurr.flag;
+            els.fromCode.textContent = fromCurr.code;
+            els.fromName.textContent = fromCurr.name;
+
+            els.toFlag.textContent = toCurr.flag;
+            els.toCode.textContent = toCurr.code;
+            els.toName.textContent = toCurr.name;
+
+            // Özel Kur Etiketleri
+            els.customFromLabel.textContent = `1 ${fromCurr.code} =`;
+            els.customToLabel.textContent = toCurr.code;
+
+            // Hızlı Seçim Butonlarını Vurgula
+            document.querySelectorAll('.quick-curr-btn').forEach(btn => {
+                const code = btn.getAttribute('data-quick');
+                if (code === state.fromCode) {
+                    btn.className = 'quick-curr-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition-colors';
+                } else {
+                    btn.className = 'quick-curr-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 dark:bg-slate-800 dark:hover:bg-indigo-950 dark:hover:text-indigo-400 transition-colors';
+                }
+            });
+
+            // Dönüşüm Hesaplaması
+            const rate = getExchangeRate(state.fromCode, state.toCode);
+            const reverseRate = rate > 0 ? (1 / rate) : 0;
+            const totalConverted = state.amount * rate;
+
+            // Sonuç Alanını Yazdır
+            els.resultSubtitle.textContent = `${formatNumber(state.amount)} ${fromCurr.name} (${fromCurr.code}) =`;
+            els.resultMainValue.textContent = formatNumber(totalConverted);
+            els.resultTargetCurrency.textContent = `${toCurr.name} (${toCurr.code})`;
+
+            els.forwardUnitRate.textContent = `1 ${fromCurr.code} = ${formatNumber(rate, true)} ${toCurr.code}`;
+            els.reverseUnitRate.textContent = `1 ${toCurr.code} = ${formatNumber(reverseRate, true)} ${fromCurr.code}`;
+
+            state.lastResultText = `${formatNumber(state.amount)} ${fromCurr.code} = ${formatNumber(totalConverted)} ${toCurr.code}`;
+
+            // Son Güncelleme Bilgisi
+            if (state.mode === 'custom') {
+                els.lastUpdatedInfo.innerHTML = `<i class="fa-solid fa-sliders text-amber-500 mr-1"></i>Özel kur modu aktif`;
+            } else if (state.lastUpdated) {
+                const timeStr = state.lastUpdated.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+                const sourceLabel = state.isLiveApiSuccess ? 'Canlı piyasa verisi' : 'Referans döviz kuru';
+                els.lastUpdatedInfo.innerHTML = `<i class="fa-regular fa-clock mr-1"></i>${sourceLabel} • Son güncelleme: ${timeStr}`;
+            }
+
+            // Karşılaştırma Tablosunu Güncelle
+            renderComparisonTable();
+        }
+
+        /**
+         * Olay Dinleyicileri (Event Listeners)
+         */
+        function initEventListeners() {
+            // Tutar Girişi
+            els.amountInput.addEventListener('input', updateUI);
+            els.clearAmountBtn.addEventListener('click', () => {
+                els.amountInput.value = '';
+                els.amountInput.focus();
+                updateUI();
+            });
+
+            // Açılır Menü Aç/Kapat (Kaynak)
+            els.fromDropdownBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isHidden = els.fromDropdownMenu.classList.contains('hidden');
+                els.toDropdownMenu.classList.add('hidden');
+                if (isHidden) {
+                    els.fromDropdownMenu.classList.remove('hidden');
+                    els.fromSearchInput.value = '';
+                    renderDropdownList('from');
+                    setTimeout(() => els.fromSearchInput.focus(), 50);
+                } else {
+                    els.fromDropdownMenu.classList.add('hidden');
+                }
+            });
+
+            // Açılır Menü Aç/Kapat (Hedef)
+            els.toDropdownBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isHidden = els.toDropdownMenu.classList.contains('hidden');
+                els.fromDropdownMenu.classList.add('hidden');
+                if (isHidden) {
+                    els.toDropdownMenu.classList.remove('hidden');
+                    els.toSearchInput.value = '';
+                    renderDropdownList('to');
+                    setTimeout(() => els.toSearchInput.focus(), 50);
+                } else {
+                    els.toDropdownMenu.classList.add('hidden');
+                }
+            });
+
+            // Menü içi tıklamaların dışarı taşmasını engelle
+            els.fromDropdownMenu.addEventListener('click', e => e.stopPropagation());
+            els.toDropdownMenu.addEventListener('click', e => e.stopPropagation());
+
+            // Dışarı tıklanınca açık menüleri kapat
+            document.addEventListener('click', () => {
+                els.fromDropdownMenu.classList.add('hidden');
+                els.toDropdownMenu.classList.add('hidden');
+            });
+
+            // Arama Kutuları (Dropdown içi)
+            els.fromSearchInput.addEventListener('input', (e) => renderDropdownList('from', e.target.value));
+            els.toSearchInput.addEventListener('input', (e) => renderDropdownList('to', e.target.value));
+
+            // Dropdown Liste Elemanı Seçimi (Delegation)
+            els.fromCurrencyList.addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-code]');
+                if (!btn) return;
+                state.fromCode = btn.getAttribute('data-code');
+                els.fromDropdownMenu.classList.add('hidden');
+                if (state.mode === 'custom') syncCustomInputWithCurrentRate();
+                updateUI();
+            });
+
+            els.toCurrencyList.addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-code]');
+                if (!btn) return;
+                state.toCode = btn.getAttribute('data-code');
+                els.toDropdownMenu.classList.add('hidden');
+                if (state.mode === 'custom') syncCustomInputWithCurrentRate();
+                updateUI();
+            });
+
+            // Hızlı Seçim Butonları (TRY, TMT, KZT, USD, EUR)
+            document.querySelectorAll('.quick-curr-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const selected = btn.getAttribute('data-quick');
+                    if (selected === state.toCode) {
+                        // Eğer hedefle aynıysa yer değiştir
+                        state.toCode = state.fromCode;
+                    }
+                    state.fromCode = selected;
+                    if (state.mode === 'custom') syncCustomInputWithCurrentRate();
+                    updateUI();
+                });
+            });
+
+            // Yer Değiştirme (Swap) Butonu
+            let swapRotation = 0;
+            els.swapBtn.addEventListener('click', () => {
+                const temp = state.fromCode;
+                state.fromCode = state.toCode;
+                state.toCode = temp;
+                
+                swapRotation += 180;
+                els.swapIcon.style.transform = `rotate(${swapRotation}deg)`;
+
+                if (state.mode === 'custom') {
+                    syncCustomInputWithCurrentRate();
+                }
+                updateUI();
+            });
+
+            // Kur Modu Değiştirme (Canlı / Özel Kur)
+            els.modeLiveBtn.addEventListener('click', () => {
+                state.mode = 'live';
+                els.modeLiveBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm';
+                els.modeCustomBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+                els.customRatePanel.classList.add('hidden');
+                updateUI();
+            });
+
+            els.modeCustomBtn.addEventListener('click', () => {
+                state.mode = 'custom';
+                els.modeCustomBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm';
+                els.modeLiveBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+                els.customRatePanel.classList.remove('hidden');
+                syncCustomInputWithCurrentRate();
+                updateUI();
+                setTimeout(() => els.customRateInput.focus(), 50);
+            });
+
+            els.customRateInput.addEventListener('input', (e) => {
+                state.customRate = parseFloat(e.target.value);
+                updateUI();
+            });
+
+            // Sonucu Panoya Kopyala
+            els.copyResultBtn.addEventListener('click', () => {
+                const textArea = document.createElement('textarea');
+                textArea.value = state.lastResultText;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(`Kopyalandı: ${state.lastResultText}`, 'success');
+                } catch (err) {
+                    showToast('Kopyalama başarısız oldu.', 'warning');
+                }
+                document.body.removeChild(textArea);
+            });
+
+            // Tablo Kategori Filtreleri
+            document.querySelectorAll('.table-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.table-filter-btn').forEach(b => {
+                        b.className = 'table-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+                    });
+                    btn.className = 'table-filter-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm';
+                    state.tableFilter = btn.getAttribute('data-filter');
+                    renderComparisonTable();
+                });
+            });
+
+            // Tablo İçi Arama
+            els.tableSearchInput.addEventListener('input', (e) => {
+                state.tableSearch = e.target.value;
+                renderComparisonTable();
+            });
+
+            // Tablodan Hedef Para Birimi Seçme
+            els.comparisonTableBody.addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-set-target]');
+                if (!btn) return;
+                state.toCode = btn.getAttribute('data-set-target');
+                if (state.mode === 'custom') syncCustomInputWithCurrentRate();
+                updateUI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                showToast(`Hedef para birimi ${state.toCode} olarak ayarlandı.`, 'info');
+            });
+
+            // Canlı Kur Yenileme Butonu
+            els.refreshRatesBtn.addEventListener('click', () => fetchLiveRates(true));
+
+            // Tema Değiştirici (Dark/Light Mode)
+            els.themeToggleBtn.addEventListener('click', () => {
+                const html = document.documentElement;
+                html.classList.toggle('dark');
+                const isDark = html.classList.contains('dark');
+                els.themeIcon.className = isDark ? 'fa-solid fa-sun text-amber-400 text-sm' : 'fa-solid fa-moon text-sm';
+            });
+        }
+
+        // Sistem temasını algıla ve uygulamayı başlat
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.classList.add('dark');
+                els.themeIcon.className = 'fa-solid fa-sun text-amber-400 text-sm';
+            }
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('sw.js').catch(() => {});
+                });
+            }
+            initEventListeners();
+            updateUI();
+            fetchLiveRates(false);
+        });
+    </script>
+</body>
+</html>
